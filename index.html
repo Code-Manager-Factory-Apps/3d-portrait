@@ -11,14 +11,13 @@
     :root {
       --bg: #0e0f12;
       --surface: #15171c;
-      --surface-hover: #1b1e25;
+      --surface-hover: #1c1f26;
       --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(126, 182, 230, 0.38);
+      --border-strong: rgba(116, 179, 220, 0.35);
       --text: #f3f5f8;
-      --muted: #8b93a2;
-      --accent: #7eb6e6;
-      --accent-soft: rgba(126, 182, 230, 0.14);
-      --radius: 14px;
+      --muted: #8b93a1;
+      --accent: #74b3dc;
+      --accent-soft: rgba(116, 179, 220, 0.14);
     }
 
     * {
@@ -29,9 +28,9 @@
 
     html, body {
       height: 100%;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
@@ -41,11 +40,11 @@
       flex-direction: column;
       min-height: 100vh;
       background:
-        radial-gradient(circle at 50% 40%, rgba(126, 182, 230, 0.09) 0%, rgba(14, 15, 18, 0) 58%),
-        var(--bg);
+        radial-gradient(ellipse 75% 65% at 50% 44%, rgba(116, 179, 220, 0.09) 0%, rgba(14, 15, 18, 0) 68%),
+        radial-gradient(circle at 50% 50%, #14171e 0%, #0e0f12 72%, #090a0c 100%);
     }
 
-    /* Top Bar */
+    /* Minimal Top Bar */
     .topbar {
       position: fixed;
       top: 0;
@@ -56,15 +55,14 @@
       align-items: center;
       justify-content: space-between;
       padding: 16px 24px;
-      background: linear-gradient(to bottom, rgba(14, 15, 18, 0.88), rgba(14, 15, 18, 0));
       pointer-events: none;
     }
 
-    .brand, .topbar-actions {
-      pointer-events: auto;
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
+      pointer-events: auto;
     }
 
     .brand-dot {
@@ -72,41 +70,41 @@
       height: 8px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
+      box-shadow: 0 0 12px rgba(116, 179, 220, 0.7);
     }
 
-    .brand-title {
+    .brand h1 {
       font-size: 14px;
       font-weight: 600;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
       color: var(--text);
     }
 
-    .brand-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--muted);
-      padding: 2px 8px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: rgba(21, 23, 28, 0.7);
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 8px 14px;
+      gap: 8px;
+      height: 36px;
+      padding: 0 14px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 500;
-      font-family: inherit;
-      cursor: pointer;
-      transition: all 160ms ease;
       border: 1px solid var(--border);
       background: rgba(21, 23, 28, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       color: var(--text);
-      backdrop-filter: blur(10px);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
     }
 
     .btn:hover {
@@ -114,94 +112,60 @@
       border-color: rgba(255, 255, 255, 0.18);
     }
 
+    .btn:active {
+      transform: scale(0.98);
+    }
+
     .btn-primary {
-      background: var(--accent-soft);
       border-color: var(--border-strong);
-      color: #d6ecff;
+      background: linear-gradient(180deg, rgba(116, 179, 220, 0.22) 0%, rgba(116, 179, 220, 0.1) 100%);
+      color: #e8f4fc;
     }
 
     .btn-primary:hover {
-      background: rgba(126, 182, 230, 0.24);
+      background: linear-gradient(180deg, rgba(116, 179, 220, 0.32) 0%, rgba(116, 179, 220, 0.18) 100%);
       border-color: var(--accent);
     }
 
-    .btn:disabled {
-      opacity: 0.55;
-      cursor: wait;
+    .btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
     }
 
-    /* Hero 3D Stage */
+    /* Full-Viewport Hero Stage */
     .stage-wrap {
       position: relative;
       width: 100%;
-      height: 76vh;
+      height: 78vh;
       min-height: 460px;
-      max-height: 820px;
+      flex: 1 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       overflow: hidden;
-      cursor: grab;
-      user-select: none;
-      touch-action: none;
-    }
-
-    .stage-wrap:active {
-      cursor: grabbing;
     }
 
     #canvas-container {
-      width: 100%;
-      height: 100%;
-      position: relative;
+      position: absolute;
+      inset: 0;
+      cursor: grab;
+      touch-action: none;
     }
 
-    /* Soft radial vignette */
+    #canvas-container:active {
+      cursor: grabbing;
+    }
+
+    /* Subtle gallery vignette overlay */
     .vignette {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: radial-gradient(circle at 50% 48%, transparent 45%, rgba(14, 15, 18, 0.82) 100%);
+      background: radial-gradient(circle at 50% 48%, transparent 45%, rgba(9, 10, 13, 0.65) 100%);
     }
 
-    /* Quick view pills floating bottom-left of hero */
-    .view-pills {
-      position: absolute;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px;
-      border-radius: 999px;
-      background: rgba(21, 23, 28, 0.8);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(12px);
-    }
-
-    .pill {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 500;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 150ms ease;
-    }
-
-    .pill:hover {
-      color: var(--text);
-    }
-
-    .pill.active {
-      background: var(--accent-soft);
-      color: #d6ecff;
-      box-shadow: inset 0 0 0 1px var(--border-strong);
-    }
-
-    /* Loading overlay */
+    /* Loading indicator */
     .loader {
       position: absolute;
       inset: 0;
@@ -211,8 +175,8 @@
       justify-content: center;
       gap: 12px;
       background: var(--bg);
-      z-index: 15;
-      transition: opacity 350ms ease;
+      z-index: 10;
+      transition: opacity 0.4s ease;
     }
 
     .loader.hidden {
@@ -221,9 +185,9 @@
     }
 
     .spinner {
-      width: 26px;
-      height: 26px;
-      border: 2px solid rgba(126, 182, 230, 0.2);
+      width: 28px;
+      height: 28px;
+      border: 2px solid rgba(116, 179, 220, 0.2);
       border-top-color: var(--accent);
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
@@ -233,36 +197,46 @@
       to { transform: rotate(360deg); }
     }
 
-    .loader-text {
+    .loader span {
       font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       color: var(--muted);
-      font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Lower Gallery Strip */
-    .gallery-footer {
+    /* Controls hint line */
+    .controls-hint {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(14, 15, 18, 0.68);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .controls-hint .sep {
+      opacity: 0.35;
+    }
+
+    /* Bottom Strip: Three Info Cards */
+    .info-strip {
+      position: relative;
+      z-index: 10;
       width: 100%;
-      max-width: 980px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 12px 20px 36px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .hint-line {
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      letter-spacing: 0.02em;
-    }
-
-    .hint-line span {
-      color: rgba(126, 182, 230, 0.7);
-      margin: 0 6px;
-    }
-
-    .cards {
+      padding: 16px 24px 28px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
@@ -272,86 +246,124 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      padding: 12px;
-      border-radius: var(--radius);
-      background: var(--surface);
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(21, 23, 28, 0.78);
       border: 1px solid var(--border);
-      transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
-      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
     .card:hover {
-      background: var(--surface-hover);
-      border-color: rgba(255, 255, 255, 0.16);
-      transform: translateY(-1px);
+      border-color: rgba(255, 255, 255, 0.14);
+      background: rgba(26, 29, 36, 0.86);
     }
 
-    .card.active {
-      border-color: var(--border-strong);
-      background: linear-gradient(135deg, rgba(126, 182, 230, 0.08), var(--surface));
-    }
-
-    .thumb {
+    .card-thumb {
       width: 56px;
       height: 56px;
       border-radius: 10px;
-      object-fit: cover;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      overflow: hidden;
       flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.1);
       background: #0b0c0f;
-    }
-
-    .thumb-mesh {
-      width: 56px;
-      height: 56px;
-      border-radius: 10px;
-      border: 1px solid rgba(126, 182, 230, 0.25);
-      background:
-        radial-gradient(circle at 50% 45%, rgba(126, 182, 230, 0.24), rgba(14, 15, 18, 0.95) 75%);
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+    }
+
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-thumb.mesh-icon {
+      background: radial-gradient(circle at 35% 30%, rgba(116, 179, 220, 0.22), #101319);
+      color: var(--accent);
     }
 
     .card-body {
       min-width: 0;
+      flex: 1;
     }
 
-    .card-title {
-      font-size: 13px;
+    .card-label {
+      font-size: 11px;
       font-weight: 600;
-      color: var(--text);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
       margin-bottom: 3px;
     }
 
-    .card-meta {
-      font-size: 11.5px;
-      color: var(--muted);
-      line-height: 1.4;
+    .card-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 2px;
     }
 
-    @media (max-width: 720px) {
+    .card-meta {
+      font-size: 12px;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .mode-pills {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .pill.active {
+      background: var(--accent-soft);
+      border-color: var(--border-strong);
+      color: #e8f4fc;
+    }
+
+    @media (max-width: 760px) {
       .topbar {
         padding: 12px 16px;
       }
-      .brand-tag {
-        display: none;
-      }
       .stage-wrap {
-        height: 64vh;
+        height: 62vh;
         min-height: 380px;
       }
-      .cards {
+      .info-strip {
         grid-template-columns: 1fr;
+        padding: 12px 16px 24px;
+      }
+      .controls-hint {
+        font-size: 11px;
+        padding: 6px 12px;
       }
     }
   </style>
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
       }
     }
   </script>
@@ -360,70 +372,84 @@
   <header class="topbar">
     <div class="brand">
       <span class="brand-dot"></span>
-      <span class="brand-title">3D Portrait</span>
-      <span class="brand-tag">Depth-Mesh</span>
+      <h1>3D Portrait</h1>
     </div>
     <div class="topbar-actions">
-      <button class="btn" id="resetBtn" title="Reset camera view">Reset view</button>
-      <button class="btn btn-primary" id="downloadBtn">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span id="downloadLabel">Download .glb</span>
+      <button class="btn" id="reset-btn" type="button" title="Reset camera view">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        Reset
+      </button>
+      <button class="btn btn-primary" id="download-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        <span id="download-label">Download .glb</span>
       </button>
     </div>
   </header>
 
-  <main class="stage-wrap" id="stageWrap">
-    <div id="canvas-container"></div>
+  <main class="stage-wrap">
+    <div id="canvas-container" aria-label="Interactive 3D depth-displaced portrait viewer"></div>
     <div class="vignette"></div>
-
-    <div class="view-pills" role="tablist" aria-label="Render mode">
-      <button class="pill active" data-mode="textured" role="tab" aria-selected="true">3D Portrait</button>
-      <button class="pill" data-mode="depth" role="tab" aria-selected="false">Depth Relief</button>
-      <button class="pill" data-mode="wireframe" role="tab" aria-selected="false">Mesh</button>
-    </div>
-
     <div class="loader" id="loader">
       <div class="spinner"></div>
-      <div class="loader-text">Building 256×256 depth mesh…</div>
+      <span>Building 256×256 depth mesh…</span>
+    </div>
+    <div class="controls-hint">
+      <span>Drag to orbit</span>
+      <span class="sep">·</span>
+      <span>Scroll to zoom</span>
+      <span class="sep">·</span>
+      <span>Double-click to reset</span>
     </div>
   </main>
 
-  <section class="gallery-footer">
-    <p class="hint-line">
-      Drag to orbit<span>·</span>Scroll to zoom<span>·</span>Double-click to reset
-    </p>
+  <section class="info-strip" aria-label="Pipeline stages">
+    <article class="card">
+      <div class="card-thumb">
+        <img src="assets/portrait.jpg" alt="Original portrait photograph" />
+      </div>
+      <div class="card-body">
+        <div class="card-label">01 · Photo</div>
+        <div class="card-title">Source Portrait</div>
+        <div class="card-meta">300×300 · sRGB texture</div>
+      </div>
+    </article>
 
-    <div class="cards">
-      <div class="card active" data-card-mode="textured">
-        <img class="thumb" src="assets/portrait.jpg" alt="Original portrait photo" />
-        <div class="card-body">
-          <div class="card-title">Photo</div>
-          <div class="card-meta">300×300 studio portrait · sRGB surface texture</div>
+    <article class="card">
+      <div class="card-thumb">
+        <img src="assets/depth.png" alt="Depth Anything V2 depth map" />
+      </div>
+      <div class="card-body">
+        <div class="card-label">02 · Depth map</div>
+        <div class="card-title">Depth Anything V2</div>
+        <div class="card-meta">Edge-tapered · Smooth</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-thumb mesh-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z" />
+          <path d="M2 17l10 5 10-5" />
+          <path d="M2 12l10 5 10-5" />
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-label">03 · 3D mesh</div>
+        <div class="card-title">256×256 Relief Slab</div>
+        <div class="mode-pills" role="group" aria-label="Shading mode">
+          <button class="pill active" data-mode="photo" type="button">Photo</button>
+          <button class="pill" data-mode="depth" type="button">Depth</button>
+          <button class="pill" data-mode="wire" type="button">Wire</button>
         </div>
       </div>
-
-      <div class="card" data-card-mode="depth">
-        <img class="thumb" src="assets/depth.png" alt="Depth Anything V2 depth map" />
-        <div class="card-body">
-          <div class="card-title">Depth map</div>
-          <div class="card-meta">Depth Anything V2 · border-tapered relief</div>
-        </div>
-      </div>
-
-      <div class="card" data-card-mode="wireframe">
-        <div class="thumb-mesh" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7eb6e6" stroke-width="1.5">
-            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-            <path d="M2 17l10 5 10-5"/>
-            <path d="M2 12l10 5 10-5"/>
-          </svg>
-        </div>
-        <div class="card-body">
-          <div class="card-title">3D mesh</div>
-          <div class="card-meta">256×256 plane · closed bevel slab · .glb ready</div>
-        </div>
-      </div>
-    </div>
+    </article>
   </section>
 
   <script type="module">
@@ -432,26 +458,19 @@
     import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 
     const container = document.getElementById('canvas-container');
-    const stageWrap = document.getElementById('stageWrap');
     const loaderEl = document.getElementById('loader');
-    const resetBtn = document.getElementById('resetBtn');
-    const downloadBtn = document.getElementById('downloadBtn');
-    const downloadLabel = document.getElementById('downloadLabel');
+    const resetBtn = document.getElementById('reset-btn');
+    const downloadBtn = document.getElementById('download-btn');
+    const downloadLabel = document.getElementById('download-label');
+    const modePills = document.querySelectorAll('.pill');
 
     // Scene setup
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0e0f12);
-
-    const camera = new THREE.PerspectiveCamera(
-      34,
-      container.clientWidth / container.clientHeight,
-      0.1,
-      50
-    );
-    const DEFAULT_CAM_POS = new THREE.Vector3(0, 0.04, 3.65);
+    const camera = new THREE.PerspectiveCamera(34, container.clientWidth / container.clientHeight, 0.1, 50);
+    const DEFAULT_CAM_POS = new THREE.Vector3(0, 0.04, 3.35);
     camera.position.copy(DEFAULT_CAM_POS);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -459,56 +478,54 @@
     renderer.toneMappingExposure = 1.04;
     container.appendChild(renderer.domElement);
 
-    // Controls
+    // OrbitControls with smooth damping & gentle idle auto-rotate
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
     controls.enablePan = false;
-    controls.minDistance = 2.1;
+    controls.minDistance = 1.85;
     controls.maxDistance = 5.4;
     controls.minAzimuthAngle = -Math.PI * 0.44;
     controls.maxAzimuthAngle = Math.PI * 0.44;
-    controls.minPolarAngle = Math.PI * 0.34;
-    controls.maxPolarAngle = Math.PI * 0.66;
-    controls.target.set(0, 0, 0.08);
-    controls.update();
+    controls.minPolarAngle = Math.PI * 0.28;
+    controls.maxPolarAngle = Math.PI * 0.72;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.45;
 
-    // Lighting — soft studio key upper-left + gentle sky-blue rim light
-    const ambient = new THREE.AmbientLight(0xffffff, 0.72);
-    scene.add(ambient);
+    let idleTimeout = null;
+    controls.addEventListener('start', () => {
+      controls.autoRotate = false;
+      if (idleTimeout) clearTimeout(idleTimeout);
+    });
+    controls.addEventListener('end', () => {
+      if (idleTimeout) clearTimeout(idleTimeout);
+      idleTimeout = setTimeout(() => {
+        controls.autoRotate = true;
+      }, 4500);
+    });
 
-    const keyLight = new THREE.DirectionalLight(0xfff7ee, 1.05);
-    keyLight.position.set(-2.4, 2.6, 3.4);
+    // Studio lighting matched to portrait's soft upper-left key + subtle sky-blue rim
+    const hemiLight = new THREE.HemisphereLight(0xf6f8fc, 0x1c2028, 0.92);
+    scene.add(hemiLight);
+
+    const keyLight = new THREE.DirectionalLight(0xfffaf2, 0.82);
+    keyLight.position.set(-2.2, 2.4, 3.2);
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xd9e8f7, 0.32);
-    fillLight.position.set(2.5, 0.5, 2.2);
-    scene.add(fillLight);
-
-    const rimLight = new THREE.DirectionalLight(0x7eb6e6, 0.85);
-    rimLight.position.set(1.8, 1.4, -2.6);
+    const rimLight = new THREE.DirectionalLight(0x74b3dc, 0.55);
+    rimLight.position.set(2.8, 1.2, -2.2);
     scene.add(rimLight);
 
-    // Group holding portrait relief + closed bevel slab
+    // Root group for parallax + export
     const portraitGroup = new THREE.Group();
     scene.add(portraitGroup);
 
     let frontMesh = null;
-    let colorTex = null;
-    let depthTex = null;
-    let isDragging = false;
-    let pointerX = 0;
-    let pointerY = 0;
-    let autoRotateTime = 0;
+    let photoMaterial = null;
+    let depthMaterial = null;
+    let wireMaterial = null;
 
-    controls.addEventListener('start', () => { isDragging = true; });
-    controls.addEventListener('end', () => { isDragging = false; });
-
-    function smoothstep(edge0, edge1, x) {
-      const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
-      return t * t * (3 - 2 * t);
-    }
-
+    // Helper to load an HTMLImageElement
     function loadImage(src) {
       return new Promise((resolve, reject) => {
         const img = new Image();
@@ -519,200 +536,241 @@
       });
     }
 
+    // Smoothstep utility for clean border taper
+    function smoothstep(edge0, edge1, x) {
+      const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+      return t * t * (3 - 2 * t);
+    }
+
+    // Sample & smooth depth map into a 257x257 float grid
+    function extractSmoothDepth(img, segs) {
+      const size = segs + 1;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, 0, 0, size, size);
+      const { data } = ctx.getImageData(0, 0, size, size);
+
+      let grid = new Float32Array(size * size);
+      for (let i = 0; i < size * size; i++) {
+        grid[i] = data[i * 4] / 255;
+      }
+
+      // Two-pass separable box blur (radius 2) for silky-smooth facial contours
+      const temp = new Float32Array(size * size);
+      for (let pass = 0; pass < 2; pass++) {
+        // Horizontal
+        for (let y = 0; y < size; y++) {
+          const row = y * size;
+          for (let x = 0; x < size; x++) {
+            let sum = 0, count = 0;
+            for (let k = -2; k <= 2; k++) {
+              const nx = x + k;
+              if (nx >= 0 && nx < size) {
+                sum += grid[row + nx];
+                count++;
+              }
+            }
+            temp[row + x] = sum / count;
+          }
+        }
+        // Vertical
+        for (let y = 0; y < size; y++) {
+          for (let x = 0; x < size; x++) {
+            let sum = 0, count = 0;
+            for (let k = -2; k <= 2; k++) {
+              const ny = y + k;
+              if (ny >= 0 && ny < size) {
+                sum += temp[ny * size + x];
+                count++;
+              }
+            }
+            grid[y * size + x] = sum / count;
+          }
+        }
+      }
+      return grid;
+    }
+
+    // Build closed relief slab: 256x256 displaced front + solid beveled side skirt & back
     async function buildPortraitMesh() {
       const [photoImg, depthImg] = await Promise.all([
         loadImage('assets/portrait.jpg'),
         loadImage('assets/depth.png')
       ]);
 
-      // Upscale depth map 2x with smooth interpolation for clean vertex sampling
-      const dCanvas = document.createElement('canvas');
-      dCanvas.width = 600;
-      dCanvas.height = 600;
-      const dCtx = dCanvas.getContext('2d', { willReadFrequently: true });
-      dCtx.imageSmoothingEnabled = true;
-      dCtx.imageSmoothingQuality = 'high';
-      dCtx.drawImage(depthImg, 0, 0, dCanvas.width, dCanvas.height);
-      const depthPixels = dCtx.getImageData(0, 0, dCanvas.width, dCanvas.height).data;
+      const SEGS = 256;
+      const WIDTH = 1.65;
+      const HEIGHT = 1.65;
+      const DEPTH_SCALE = 0.28;
+      const SLAB_THICKNESS = 0.11;
 
-      colorTex = new THREE.Texture(photoImg);
-      colorTex.colorSpace = THREE.SRGBColorSpace;
-      colorTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-      colorTex.needsUpdate = true;
+      const depthGrid = extractSmoothDepth(depthImg, SEGS);
 
-      depthTex = new THREE.Texture(depthImg);
-      depthTex.colorSpace = THREE.SRGBColorSpace;
-      depthTex.needsUpdate = true;
-
-      // 256x256 subdivided plane for smooth facial relief
-      const size = 2.0;
-      const segs = 256;
-      const maxDepth = 0.34;
-      const geo = new THREE.PlaneGeometry(size, size, segs, segs);
-      const pos = geo.attributes.position;
-      const uv = geo.attributes.uv;
+      // 1. Displaced front plane (256x256 subdivisions)
+      const frontGeo = new THREE.PlaneGeometry(WIDTH, HEIGHT, SEGS, SEGS);
+      const pos = frontGeo.attributes.position;
+      const uv = frontGeo.attributes.uv;
+      const size = SEGS + 1;
 
       for (let i = 0; i < pos.count; i++) {
         const u = uv.getX(i);
         const v = uv.getY(i);
+        const gx = Math.min(SEGS, Math.round(u * SEGS));
+        const gy = Math.min(SEGS, Math.round((1 - v) * SEGS));
+        const rawDepth = depthGrid[gy * size + gx];
 
-        const px = Math.min(dCanvas.width - 1, Math.max(0, Math.round(u * (dCanvas.width - 1))));
-        const py = Math.min(dCanvas.height - 1, Math.max(0, Math.round((1 - v) * (dCanvas.height - 1))));
-        const idx = (py * dCanvas.width + px) * 4;
-        const dVal = depthPixels[idx] / 255;
+        // Taper displacement smoothly to 0 at the outer 5% border so edges stay straight
+        const edgeX = Math.min(u, 1 - u);
+        const edgeY = Math.min(v, 1 - v);
+        const edgeFade = smoothstep(0.0, 0.055, Math.min(edgeX, edgeY));
 
-        // Taper displacement smoothly to 0 at all 4 image borders so edges stay straight
-        const edgeDist = Math.min(u, 1 - u, v, 1 - v);
-        const borderMask = smoothstep(0.0, 0.065, edgeDist);
-
-        pos.setZ(i, dVal * maxDepth * borderMask);
+        const z = rawDepth * DEPTH_SCALE * edgeFade;
+        pos.setZ(i, z);
       }
 
-      geo.computeVertexNormals();
+      frontGeo.computeVertexNormals();
 
-      const frontMat = new THREE.MeshStandardMaterial({
-        map: colorTex,
-        roughness: 0.86,
+      const photoTex = new THREE.Texture(photoImg);
+      photoTex.colorSpace = THREE.SRGBColorSpace;
+      photoTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      photoTex.needsUpdate = true;
+
+      const depthTex = new THREE.Texture(depthImg);
+      depthTex.colorSpace = THREE.SRGBColorSpace;
+      depthTex.needsUpdate = true;
+
+      photoMaterial = new THREE.MeshStandardMaterial({
+        map: photoTex,
+        roughness: 0.78,
         metalness: 0.04
       });
 
-      frontMesh = new THREE.Mesh(geo, frontMat);
-      frontMesh.name = 'PortraitRelief';
+      depthMaterial = new THREE.MeshStandardMaterial({
+        map: depthTex,
+        roughness: 0.85,
+        metalness: 0.02
+      });
+
+      wireMaterial = new THREE.MeshStandardMaterial({
+        color: 0x74b3dc,
+        wireframe: true,
+        roughness: 0.5
+      });
+
+      frontMesh = new THREE.Mesh(frontGeo, photoMaterial);
+      frontMesh.name = 'PortraitSurface';
       portraitGroup.add(frontMesh);
 
-      // Closed side skirt / matte gallery slab backing so side angles look clean
-      const slabThickness = 0.11;
-      const slabGeo = new THREE.BoxGeometry(size + 0.012, size + 0.012, slabThickness);
-      const slabMat = new THREE.MeshStandardMaterial({
+      // 2. Clean closed side skirt & beveled gallery backing slab
+      const frameMat = new THREE.MeshStandardMaterial({
         color: 0x161920,
-        roughness: 0.78,
+        roughness: 0.62,
         metalness: 0.12
       });
-      const slabMesh = new THREE.Mesh(slabGeo, slabMat);
-      slabMesh.position.z = -slabThickness / 2 - 0.002;
-      slabMesh.name = 'GallerySlab';
-      portraitGroup.add(slabMesh);
 
-      // Subtle bevel rim frame around the slab
-      const frameGeo = new THREE.EdgesGeometry(slabGeo);
-      const frameMat = new THREE.LineBasicMaterial({ color: 0x7eb6e6, transparent: true, opacity: 0.16 });
-      const frameLines = new THREE.LineSegments(frameGeo, frameMat);
-      frameLines.position.copy(slabMesh.position);
-      portraitGroup.add(frameLines);
+      const backGeo = new THREE.BoxGeometry(WIDTH + 0.016, HEIGHT + 0.016, SLAB_THICKNESS);
+      const backMesh = new THREE.Mesh(backGeo, frameMat);
+      backMesh.position.z = -SLAB_THICKNESS / 2 - 0.001;
+      backMesh.name = 'GallerySlabFrame';
+      portraitGroup.add(backMesh);
 
       loaderEl.classList.add('hidden');
     }
 
-    // View mode switching (Textured / Depth Relief / Wireframe)
-    function setViewMode(mode) {
-      if (!frontMesh) return;
-      const mat = frontMesh.material;
-      if (mode === 'textured') {
-        mat.map = colorTex;
-        mat.wireframe = false;
-        mat.color.setHex(0xffffff);
-      } else if (mode === 'depth') {
-        mat.map = depthTex;
-        mat.wireframe = false;
-        mat.color.setHex(0xffffff);
-      } else if (mode === 'wireframe') {
-        mat.map = null;
-        mat.wireframe = true;
-        mat.color.setHex(0x7eb6e6);
-      }
-      mat.needsUpdate = true;
-
-      document.querySelectorAll('.pill').forEach(p => {
-        const active = p.dataset.mode === mode;
-        p.classList.toggle('active', active);
-        p.setAttribute('aria-selected', String(active));
-      });
-      document.querySelectorAll('.card').forEach(c => {
-        c.classList.toggle('active', c.dataset.cardMode === mode);
-      });
-    }
-
-    document.querySelectorAll('.pill').forEach(btn => {
-      btn.addEventListener('click', () => setViewMode(btn.dataset.mode));
-    });
-    document.querySelectorAll('.card').forEach(card => {
-      card.addEventListener('click', () => setViewMode(card.dataset.cardMode));
+    buildPortraitMesh().catch((err) => {
+      console.error('Failed to build 3D portrait:', err);
+      loaderEl.querySelector('span').textContent = 'Could not load portrait assets';
     });
 
-    // Reset view
+    // Subtle mouse-move parallax
+    const targetParallax = { x: 0, y: 0 };
+    window.addEventListener('pointermove', (e) => {
+      const nx = (e.clientX / window.innerWidth) * 2 - 1;
+      const ny = (e.clientY / window.innerHeight) * 2 - 1;
+      targetParallax.x = nx * 0.06;
+      targetParallax.y = -ny * 0.04;
+    }, { passive: true });
+
+    // Smooth camera reset
     function resetView() {
       camera.position.copy(DEFAULT_CAM_POS);
-      controls.target.set(0, 0, 0.08);
+      controls.target.set(0, 0, 0);
       controls.update();
     }
-    resetBtn.addEventListener('click', resetView);
-    stageWrap.addEventListener('dblclick', resetView);
 
-    // Subtle pointer parallax
-    window.addEventListener('pointermove', (e) => {
-      pointerX = (e.clientX / window.innerWidth) * 2 - 1;
-      pointerY = (e.clientY / window.innerHeight) * 2 - 1;
+    resetBtn.addEventListener('click', resetView);
+    renderer.domElement.addEventListener('dblclick', resetView);
+
+    // Shading mode toggles
+    modePills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        if (!frontMesh) return;
+        modePills.forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        const mode = pill.dataset.mode;
+        if (mode === 'photo') frontMesh.material = photoMaterial;
+        else if (mode === 'depth') frontMesh.material = depthMaterial;
+        else if (mode === 'wire') frontMesh.material = wireMaterial;
+      });
     });
 
-    // Download .glb
+    // Export displaced mesh as downloadable .glb
     downloadBtn.addEventListener('click', () => {
       if (!frontMesh) return;
       downloadBtn.disabled = true;
       downloadLabel.textContent = 'Exporting…';
 
-      const exporter = new GLTFExporter();
-      const exportGroup = new THREE.Group();
-      exportGroup.add(frontMesh.clone());
-      const slab = portraitGroup.getObjectByName('GallerySlab');
-      if (slab) exportGroup.add(slab.clone());
+      const prevMat = frontMesh.material;
+      frontMesh.material = photoMaterial;
 
+      const exporter = new GLTFExporter();
       exporter.parse(
-        exportGroup,
+        portraitGroup,
         (result) => {
+          frontMesh.material = prevMat;
           const blob = new Blob([result], { type: 'model/gltf-binary' });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
           a.download = '3d-portrait.glb';
+          document.body.appendChild(a);
           a.click();
+          a.remove();
           setTimeout(() => URL.revokeObjectURL(url), 1000);
-          downloadBtn.disabled = false;
           downloadLabel.textContent = 'Download .glb';
+          downloadBtn.disabled = false;
         },
         (err) => {
           console.error('GLB export error:', err);
-          downloadBtn.disabled = false;
+          frontMesh.material = prevMat;
           downloadLabel.textContent = 'Download .glb';
+          downloadBtn.disabled = false;
         },
         { binary: true }
       );
     });
 
-    // Resize
+    // Responsive resize
     window.addEventListener('resize', () => {
-      camera.aspect = container.clientWidth / container.clientHeight;
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setSize(w, h);
     });
 
-    // Animation loop
+    // Render loop
     function animate() {
       requestAnimationFrame(animate);
-      if (!isDragging) {
-        autoRotateTime += 0.008;
-        const targetRotY = Math.sin(autoRotateTime) * 0.14 + pointerX * 0.07;
-        const targetRotX = pointerY * 0.04;
-        portraitGroup.rotation.y += (targetRotY - portraitGroup.rotation.y) * 0.04;
-        portraitGroup.rotation.x += (targetRotX - portraitGroup.rotation.x) * 0.04;
-      }
       controls.update();
+      portraitGroup.rotation.y += (targetParallax.x - portraitGroup.rotation.y) * 0.04;
+      portraitGroup.rotation.x += (targetParallax.y - portraitGroup.rotation.x) * 0.04;
       renderer.render(scene, camera);
     }
-
-    buildPortraitMesh().catch((err) => {
-      console.error(err);
-      loaderEl.querySelector('.loader-text').textContent = 'Could not load portrait assets.';
-    });
     animate();
   </script>
 </body>
